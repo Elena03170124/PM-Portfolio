@@ -1,10 +1,13 @@
 import type { Bilingual } from './types'
 
+/** A bullet: plain text, or a bold small title followed by its description. */
+export type CompetencyPoint = string | { title: string; text: string }
+
 /** One titled group inside an entry: a short descriptive heading, then the
  *  bullets that back it up. */
 export interface CompetencySection {
   heading: Bilingual
-  points: Bilingual<string[]>
+  points: Bilingual<CompetencyPoint[]>
   /** Source material for this section, shown folded away under the bullets.
    *  `src` is relative to the site base (public/). */
   images?: { src: string; alt: Bilingual }[]
@@ -51,6 +54,7 @@ export const competencyPages: Record<string, CompetencyPageData> = {
     work: [
       {
         title: { zh: '補教 × 家教雙系統合併', en: 'Tutoring × Home-Tutoring System Merge' },
+        period: { zh: '2024.11', en: 'Nov 2024' },
         projectId: 'dual-system-merge',
         sections: [
           {
@@ -70,6 +74,7 @@ export const competencyPages: Record<string, CompetencyPageData> = {
       },
       {
         title: { zh: '教育部雲端資料介接', en: 'National EduCloud Data Integration' },
+        period: { zh: '2025.11', en: 'Nov 2025' },
         projectId: 'edu-cloud-integration',
         sections: [
           {
@@ -90,6 +95,7 @@ export const competencyPages: Record<string, CompetencyPageData> = {
       },
       {
         title: { zh: '會員身份驗證模式統一化', en: 'Unified Identity & SSO Across the Platform' },
+        period: { zh: '2025.11', en: 'Nov 2025' },
         projectId: 'member-auth-unification',
         sections: [
           {
@@ -110,6 +116,7 @@ export const competencyPages: Record<string, CompetencyPageData> = {
       },
       {
         title: { zh: '學生請假流程與補課機制重構', en: 'Student Leave Flow & Make-up Class Rebuild' },
+        period: { zh: '2024.07', en: 'July 2024' },
         projectId: 'leave-flow-rebuild',
         sections: [
           {
@@ -142,6 +149,7 @@ export const competencyPages: Record<string, CompetencyPageData> = {
     work: [
       {
         title: { zh: '補教 × 家教雙系統合併', en: 'Tutoring × Home-Tutoring System Merge' },
+        period: { zh: '2024.11', en: 'Nov 2024' },
         projectId: 'dual-system-merge',
         sections: [
           {
@@ -162,6 +170,7 @@ export const competencyPages: Record<string, CompetencyPageData> = {
       },
       {
         title: { zh: '教師身份驗證機制建構', en: 'Teacher Identity Verification System' },
+        period: { zh: '2025.09', en: 'Sept 2025' },
         projectId: 'teacher-auth',
         sections: [
           {
@@ -224,19 +233,32 @@ export const competencyPages: Record<string, CompetencyPageData> = {
             },
             points: {
               zh: [
-                '針對個案資訊推演適用理論框架→由框架拆解訪談綱要→透過訪談反推蒐集原始資料。',
-                '訪談前先蒐集粉專、活動與公益參與等次級資料，建立個案資訊背景。',
-                '根據背景資訊選定 8 個適用框架：兩難困境、Enactment 制定、資源拼湊、資源活化、組織敏捷性、組織雙元性、商業模式、資源基礎理論。',
-                '依據框架反推出逾 30 題的完整訪綱，並安排訪談題目優先序。',
+                { title: '建立個案背景', text: '先蒐集粉專、活動與公益參與等次級資料，為理論框架挑選做準備。' },
+                {
+                  title: '設計訪綱建立路徑',
+                  text: '針對個案資訊推演適用理論框架→由框架拆解訪談綱要→透過訪談反推蒐集原始資料。',
+                },
+                {
+                  title: '選定適用理論框架',
+                  text: '根據背景資訊選定 8 個適用框架：兩難困境、Enactment 制定、資源拼湊、資源活化、組織敏捷性、組織雙元性、商業模式、資源基礎理論。',
+                },
               ],
               en: [
-                'Worked out which theoretical frameworks fit the case, broke each into interview outlines, then used the interviews to collect first-hand data.',
-                'Before interviewing, gathered secondary material (social posts, events, community involvement) to build background on the case.',
-                'Chose 8 frameworks from that background: dilemmas, Enactment, bricolage, resource revitalization, organizational agility, ambidexterity, business model and the resource-based view.',
-                'Derived a full guide of 30+ questions from the frameworks and ranked them by priority.',
+                {
+                  title: 'Building the case background',
+                  text: 'First gathered secondary material (social posts, events, community involvement) to prepare for choosing the theoretical frameworks.',
+                },
+                {
+                  title: 'Designing the path to the guide',
+                  text: 'Worked out which theoretical frameworks fit the case, broke each into interview outlines, then used the interviews to collect first-hand data.',
+                },
+                {
+                  title: 'Selecting the frameworks',
+                  text: 'Chose 8 frameworks from that background: dilemmas, Enactment, bricolage, resource revitalization, organizational agility, ambidexterity, business model and the resource-based view.',
+                },
               ],
             },
-            imagesLabel: { zh: '查看訪綱截圖', en: 'View the interview guide' },
+            imagesLabel: { zh: '附圖｜節錄自訪綱', en: 'Figures | Excerpts from the interview guide' },
             images: [
               {
                 src: 'competencies/requirements/interview-guide-1.png',
@@ -259,14 +281,29 @@ export const competencyPages: Record<string, CompetencyPageData> = {
             },
             points: {
               zh: [
-                '訪談內容依茶館營運階段歸納對環境的認知、行動與結果。',
-                '以 Enactment 制定與資源基礎理論，分析茶館如何調整策略、憑何資源建立獨特競爭力。',
-                '結論給管理者：不一味追求資源豐富，而是把現有資源運用到極致。',
+                { title: '歸納營運階段脈絡', text: '拆分茶館營運階段，並歸納各階段商業狀況認知、行動與結果。' },
+                {
+                  title: '分析策略與競爭力',
+                  text: '以 Enactment 制定與資源基礎理論，分析茶館如何調整策略、憑何資源建立獨特競爭力。',
+                },
+                {
+                  title: '提出管理實務建議',
+                  text: '根據個案階段策略，提出管理建議-不一味追求資源豐富，而是把現有資源運用到極致。',
+                },
               ],
               en: [
-                "Grouped the interview content by the tea house's operating stages: how it read its environment, what it did, and what resulted.",
-                'Used Enactment and the resource-based view to analyze how the tea house adjusted its strategy and which resources built its distinctive edge.',
-                'Takeaway for managers: rather than chasing ever more resources, get the most out of the ones you already have.',
+                {
+                  title: 'Mapping the operating stages',
+                  text: "Split the tea house's operations into stages and summarized how it read its business situation, what it did and what resulted in each.",
+                },
+                {
+                  title: 'Analyzing strategy and competitive edge',
+                  text: 'Used Enactment and the resource-based view to analyze how the tea house adjusted its strategy and which resources built its distinctive edge.',
+                },
+                {
+                  title: 'Offering practical management advice',
+                  text: 'Based on the strategy at each stage, advised managers to get the most out of the resources they already have rather than chasing ever more.',
+                },
               ],
             },
           },

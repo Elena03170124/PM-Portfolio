@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { competencies } from '../content/competencies'
-import { competencyPages, type CompetencyEntry, type CompetencySection } from '../content/competencyPages'
+import { competencyPages, type CompetencyEntry, type CompetencyPoint, type CompetencySection } from '../content/competencyPages'
 import { detailSlugs } from '../content/detailSlugs'
 import { useLocale } from '../i18n/LocaleContext'
 import { SiteShell } from '../components/layout/SiteShell'
@@ -18,15 +18,26 @@ function TagPill({ children }: { children: ReactNode }) {
   )
 }
 
-function PointList({ points }: { points: string[] }) {
+function PointList({ points }: { points: CompetencyPoint[] }) {
+  const { t } = useLocale()
   return (
     <ul className="mt-2">
       {points.map((point) => (
         <li
-          key={point}
+          key={typeof point === 'string' ? point : point.title}
           className="relative mb-1.5 pl-[18px] text-[15.5px] leading-[1.75] text-ink/90 before:absolute before:left-0 before:top-[0.95em] before:h-px before:w-1.5 before:bg-accent"
         >
-          {keepTail(point)}
+          {typeof point === 'string' ? (
+            keepTail(point)
+          ) : (
+            <>
+              <strong className="font-semibold text-ink">
+                {point.title}
+                {t({ zh: '：', en: ': ' })}
+              </strong>
+              {keepTail(point.text)}
+            </>
+          )}
         </li>
       ))}
     </ul>
